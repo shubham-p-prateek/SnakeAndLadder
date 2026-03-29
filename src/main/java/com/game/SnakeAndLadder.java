@@ -43,28 +43,30 @@ class PlaySnakeAndLadder {
             System.out.println("Dice Value: " + diceValue);
 
             //Next Move
-            int positon = currentPlayer.getCurrPosition() + diceValue;
-            if (positon > 100) {
-                System.out.println("Positon exceeds 100. Stay at same position.");
-                player1Turn = !player1Turn;
-                currentPlayer = player1Turn ? player1 : player2;
-                continue;
-            }
-            // Check to next positon snake or ladder
-            positon = SnakeAndLadderCoordinates.getFinalPosition(positon);
-            currentPlayer.setCurrPosition(positon);
+            nextPosition(currentPlayer, diceValue);
             //Check WIN
             gameWon = checkWin(currentPlayer);
             if (gameWon) {
                 System.out.println("Game Won by " +currentPlayer.getName());
                 break;
             }
-            System.out.println("Current Position " + (positon));
+            System.out.println("Current Position " + (currentPlayer.getCurrPosition()));
             player1Turn = !player1Turn;
             currentPlayer = player1Turn ? player1 : player2;
         }
 
-
+        sc.close();
+    }
+    public void nextPosition(Player currentPlayer, int diceValue) {
+        int position = currentPlayer.getCurrPosition() + diceValue;
+        //Check position exceeds
+        if (position > 100) {
+            System.out.println("Position exceeds 100. Stay at same position.");
+            return;
+        }
+        // Check to next positon snake or ladder
+        position = SnakeAndLadderCoordinates.getFinalPosition(position);
+        currentPlayer.setCurrPosition(position);
     }
 
     static class SnakeAndLadderCoordinates {
@@ -86,8 +88,14 @@ class PlaySnakeAndLadder {
         );
 
         public static int getFinalPosition(int position) {
-            if (snake.containsKey(position)) return snake.get(position);
-            if (ladder.containsKey(position)) return ladder.get(position);
+            if (snake.containsKey(position)) {
+                System.out.println("Snake bites !!!!!!!");
+                return snake.get(position);
+            }
+            if (ladder.containsKey(position)) {
+                System.out.println("Climbed ladder !!!!!!!!");
+                return ladder.get(position);
+            }
             return position;
         }
     }
